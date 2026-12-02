@@ -237,3 +237,11 @@ WHERE cpf = '12345678902';
 
 
 ROLLBACK;
+
+CREATE INDEX idx_paciente_nome ON Paciente(nome_completo);
+
+CREATE INDEX idx_agendamento_status ON Agendamento(status_agendamento);
+
+SHOW INDEX FROM Paciente;
+EXPLAIN SELECT * FROM Paciente WHERE nome_completo = 'Carlos Silva';
+
