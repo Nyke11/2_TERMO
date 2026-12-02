@@ -3,14 +3,11 @@ DROP DATABASE IF EXISTS clinica_ocupacional_monali;
 
 
 
-
 CREATE DATABASE IF NOT EXISTS clinica_ocupacional_monali;
 
 
 
-
 USE clinica_ocupacional_monali;
-
 
 
 
@@ -26,7 +23,6 @@ CREATE TABLE Empresa (
 
 
 
-
 CREATE TABLE Tipo_Exame (
     Id_Tipo_Exame INT AUTO_INCREMENT PRIMARY KEY,
     nome_exame VARCHAR(100) NOT NULL,
@@ -35,7 +31,6 @@ CREATE TABLE Tipo_Exame (
     valor DECIMAL(10,2),
     descricao VARCHAR(255)
 );
-
 
 
 
@@ -54,7 +49,6 @@ CREATE TABLE Paciente (
 
 
 
-
 CREATE TABLE Atendimento (
     Id_Atendimento INT AUTO_INCREMENT PRIMARY KEY,
     data_atendimento DATETIME NOT NULL,
@@ -62,7 +56,6 @@ CREATE TABLE Atendimento (
     queixa_principal TEXT,
     observacoes TEXT
 );
-
 
 
 
@@ -80,7 +73,6 @@ CREATE TABLE Profissional (
 
 
 
-
 CREATE TABLE ASO (
     Id_ASO INT AUTO_INCREMENT PRIMARY KEY,
     tipo_aso VARCHAR(50) NOT NULL,
@@ -88,7 +80,6 @@ CREATE TABLE ASO (
     Id_Paciente INT,
     FOREIGN KEY (Id_Paciente) REFERENCES Paciente(Id_Paciente)
 );
-
 
 
 
@@ -104,7 +95,6 @@ CREATE TABLE Agendamento (
 
 
 
-
 CREATE TABLE Exame_Realizado (
     Id_Exame_Realizado INT AUTO_INCREMENT PRIMARY KEY,
     data_exame DATETIME NOT NULL,
@@ -117,7 +107,6 @@ CREATE TABLE Exame_Realizado (
 
 
 
-
 CREATE TABLE Realiza (
     Id_Agendamento INT,
     Id_Paciente INT,
@@ -125,8 +114,6 @@ CREATE TABLE Realiza (
     FOREIGN KEY (Id_Agendamento) REFERENCES Agendamento(Id_Agendamento),
     FOREIGN KEY (Id_Paciente) REFERENCES Paciente(Id_Paciente)
 );
-
-
 
 
 CREATE TABLE Refere_Se (
@@ -139,7 +126,6 @@ CREATE TABLE Refere_Se (
 
 
 
-
 CREATE TABLE Gera (
     Id_Agendamento INT,
     Id_Atendimento INT,
@@ -147,8 +133,6 @@ CREATE TABLE Gera (
     FOREIGN KEY (Id_Agendamento) REFERENCES Agendamento(Id_Agendamento),
     FOREIGN KEY (Id_Atendimento) REFERENCES Atendimento(Id_Atendimento)
 );
-
-
 
 
 INSERT INTO Empresa (Razao_Social, Nome_Empresa, cnpj, telefone, email, endereco) VALUES
@@ -163,7 +147,6 @@ INSERT INTO Empresa (Razao_Social, Nome_Empresa, cnpj, telefone, email, endereco
 ('Saúde Corporativa e Engenharia Ltda', 'CorpHealth', '12345678000207', '11999997777', 'contato@CorpHealth.com', 'Rua I, 108'),
 ('Centro Médico do Trabalhador Ltda', 'WorkCare', '12345678000208', '11999998888', 'contato@WorCare.com', 'Rua J, 109'),
 ('Soluções em Medicina Laboral Ltda', 'NexMed', '12345678000209', '11999991010', 'contato@Chec.com', 'Rua K, 110');
-
 
 
 
@@ -182,20 +165,13 @@ INSERT INTO Paciente (nome_completo, cpf, data_nascimento, telefone, email, carg
 
 
 
-
-
 UPDATE Paciente
 SET telefone = '11977776666'
 WHERE cpf = '12345678901';
 
 
-
-
 DELETE FROM Exame_Realizado
 WHERE status_exame = 'Cancelado';
-
-
-
 
 
 
@@ -204,12 +180,8 @@ FROM Paciente;
 
 
 
-
--
 SELECT AVG(valor) AS Media_Valores
 FROM Tipo_Exame;
-
-
 
 
 SELECT SUM(valor) AS Total_Exames
@@ -217,33 +189,22 @@ FROM Tipo_Exame;
 
 
 
-
 SELECT MAX(valor) AS Maior_Valor
 FROM Tipo_Exame;
-
-
 
 
 SELECT MIN(valor) AS Menor_Valor
 FROM Tipo_Exame;
 
 
-
-
 SELECT UPPER(nome_completo) AS Nome_Maiusculo
 FROM Paciente;
-
-
 
 
 SELECT NOW() AS Data_Atual;
 
 
-
-
 START TRANSACTION;
-
-
 
 
 UPDATE Paciente
@@ -251,16 +212,10 @@ SET telefone = '11966665555'
 WHERE cpf = '12345678901';
 
 
-
-
 COMMIT;
 
 
-
-
 START TRANSACTION;
-
-
 
 
 INSERT INTO Empresa
@@ -270,23 +225,15 @@ VALUES
 '11955554444', 'contato@monali.com', 'Rua F, 200');
 
 
-
-
 COMMIT;
-
-
 
 
 START TRANSACTION;
 
 
-
-
 UPDATE Paciente
 SET telefone = '11900000000'
 WHERE cpf = '12345678902';
-
-
 
 
 ROLLBACK;
