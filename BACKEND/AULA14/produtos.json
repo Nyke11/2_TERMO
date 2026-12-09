@@ -3,5 +3,15 @@
     "id": 7,
     "nome": "sal",
     "quantidade": 10
+  },
+  {
+    "id": 1,
+    "nome": "pao",
+    "quantidade": 10
+  },
+  {
+    "id": 2,
+    "nome": "queijo",
+    "quantidade": 5
   }
 ]
